@@ -1,0 +1,30 @@
+# Inference configuration for H-optimus-0 + Whitened PCA (512d) + AttentionMIL
+
+# Input slide feature bags (directory or glob pattern of .h5 files)
+feature_glob: "data/features/*.h5"
+
+# Trained model checkpoints and per-fold whitened PCA reducers
+# Supports {fold} placeholder as well as glob wildcards.
+checkpoint_pattern: "outputs/checkpoints/fold_{fold}/last_model.pt"
+reducer_pattern: "outputs/reducers/fold_{fold}_pca_whitened_512.pkl"
+
+# Output CSV with slide_id and predicted_age columns
+output_csv: "outputs/predictions.csv"
+
+# Cross-validation folds
+folds: 4
+
+# Model architecture (must match training configuration)
+model:
+  input_dim: 512
+  hidden_dim: 384
+  head_hidden: 256
+  num_heads: 4
+  dropout_fc: 0.3
+  dropout_atn: 0.3
+  use_pos_enc: true
+  use_proj_layernorm: true
+
+# Runtime
+device: "auto"                      # "auto", "cuda", "cuda:0", or "cpu"
+num_workers: 4

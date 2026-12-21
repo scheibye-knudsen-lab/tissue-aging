@@ -1,0 +1,14 @@
+[project]
+name = "tissue-aging"
+version = "0.1.0"
+description = "Multi-head gated AttentionMIL model for tissue biological age prediction from WSI tile embeddings"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.0",
+    "numpy>=1.23",
+    "pandas>=1.5",
+    "scikit-learn>=1.2",
+    "h5py>=3.7",
+    "PyYAML>=6.0",
+]

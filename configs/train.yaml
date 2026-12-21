@@ -1,0 +1,40 @@
+# Training configuration for H-optimus-0 + Whitened PCA (512d) + AttentionMIL
+
+# Input data (user-supplied; not distributed with this repository)
+feature_dir: "data/features"        # Directory containing <slide_id>.h5 tile feature bags
+metadata_csv: "data/metadata.csv"   # CSV containing slide_id and age columns
+slide_id_col: "slide_id"
+age_col: "age"
+subject_id_col: null                # Optional subject ID column for subject-grouped CV splits
+
+# Output directory for checkpoints, PCA reducers, and out-of-fold predictions
+output_dir: "outputs"
+
+# Dimensionality reduction (fitted per fold on training tiles only)
+pca_dim: 512
+pca_whiten: true
+pca_max_tiles: 500000
+
+# Cross-validation
+folds: 4
+seed: 0
+
+# Optimization
+epochs: 20
+learning_rate: 0.0005
+weight_decay: 0.00001
+grad_clip_norm: 5.0
+
+# Model architecture
+model:
+  hidden_dim: 384
+  head_hidden: 256
+  num_heads: 4
+  dropout_fc: 0.3
+  dropout_atn: 0.3
+  use_pos_enc: true
+  use_proj_layernorm: true
+
+# Runtime
+device: "auto"                      # "auto", "cuda", "cuda:0", or "cpu"
+num_workers: 4
